@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contador de Pássaros</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    label, button { margin-top: 10px; display: block; }
+    input, select { margin-top: 5px; padding: 5px; width: 200px; }
+    #resultado { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h1>Contador de Pássaros</h1>
+
+  <label for="entradaPassaros">Pássaros por dia (separados por vírgula):</label>
+  <input type="text" id="entradaPassaros" value="2,5,0,7,4,1,3,0,2,5,0,1,3,1" />
+
+  <label for="entradaSemana">Número da semana:</label>
+  <input type="number" id="entradaSemana" value="2" min="1" />
+
+  <button onclick="mostrarTotal()">Calcular total de pássaros</button>
+  <button onclick="mostrarPorSemana()">Calcular pássaros na semana</button>
+  <button onclick="corrigirContagem()">Corrigir contagem</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function totalPassaros(passarosPorDia) {
+      let total = 0;
+      for (let i = 0; i < passarosPorDia.length; i++) {
+        total += passarosPorDia[i];
+      }
+      return total;
+    }
+
+    function passarosNaSemana(passarosPorDia, semana) {
+      let total = 0;
+      let inicio = (semana - 1) * 7;
+      let fim = inicio + 7;
+      for (let i = inicio; i < fim && i < passarosPorDia.length; i++) {
+        total += passarosPorDia[i];
+      }
+      return total;
+    }
+
+    function corrigirContagemLog(passarosPorDia) {
+      for (let i = 0; i < passarosPorDia.length; i += 2) {
+        passarosPorDia[i] += 1;
+      }
+      return passarosPorDia;
+    }
+
+    function pegarArray() {
+      const entrada = document.getElementById('entradaPassaros').value;
+      return entrada.split(',').map(num => Number(num.trim()));
+    }
+
+    function mostrarTotal() {
+      const passaros = pegarArray();
+      const total = totalPassaros(passaros);
+      document.getElementById('resultado').textContent = `Total de pássaros contados: ${total}`;
+    }
+
+    function mostrarPorSemana() {
+      const passaros = pegarArray();
+      const semana = Number(document.getElementById('entradaSemana').value);
+      if (semana < 1) {
+        document.getElementById('resultado').textContent = "Número da semana inválido.";
+        return;
+      }
+      const total = passarosNaSemana(passaros, semana);
+      document.getElementById('resultado').textContent = `Pássaros contados na semana ${semana}: ${total}`;
+    }
+
+    function corrigirContagem() {
+      let passaros = pegarArray();
+      const corrigido = corrigirContagemLog(passaros);
+      document.getElementById('resultado').textContent = `Contagem corrigida: [${corrigido.join(', ')}]`;
+      document.getElementById('entradaPassaros').value = corrigido.join(', ');
+    }
+  </script>
+
+</body>
+</html>

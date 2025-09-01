@@ -1,0 +1,31 @@
+Instruções
+Sua amiga Li Mei administra uma casa de sucos onde vende deliciosos sucos de frutas. Você é cliente frequente da loja dela e percebeu que poderia facilitar a vida dela. Você decide usar suas habilidades de programação para ajudar Li Mei com seu trabalho.
+
+1. Determine quanto tempo leva para misturar um suco
+Li Mei gosta de avisar seus clientes com antecedência quanto tempo eles terão que esperar por um suco do cardápio que pediram. Ela tem dificuldade em lembrar os números exatos porque o tempo de preparo dos sucos varia. Cada suco 'Pure Strawberry Joy'leva 0,5 minuto, 'Energizer'cada 'Green Garden'um leva 1,5 minuto, cada um 'Tropical Island'leva 3 minutos e cada 'All or Nothing'um leva 5 minutos. Para todas as outras bebidas (por exemplo, ofertas especiais), você pode considerar um tempo de preparo de 2,5 minutos.
+
+Para ajudar seu amigo, escreva uma função timeToMixJuiceque receba um suco do menu como argumento e retorne o número de minutos que leva para preparar essa bebida.
+
+timeToMixJuice('Tropical Island');
+// => 3
+
+timeToMixJuice('Berries & Lime');
+// => 2.5
+2. Reabasteça o estoque de fatias de limão
+Muitas das criações de Li Mei incluem fatias de limão, seja como ingrediente ou como parte da decoração. Então, quando ela começa seu turno pela manhã, precisa garantir que a caixa de fatias de limão esteja cheia para o dia seguinte.
+
+Implemente a função limesToCutque recebe o número de fatias de limão que Li Mei precisa cortar e um array representando o estoque de limões inteiros que ela tem à mão. Ela pode obter 6 fatias de um 'small'limão, 8 fatias de um 'medium'limão e 10 de um 'large'limão. Ela sempre corta os limões na ordem em que aparecem na lista, começando pelo primeiro item. Ela continua até atingir o número de fatias de que precisa ou até ficar sem limões.
+
+Li Mei gostaria de saber com antecedência quantos limões precisa cortar. A limesToCutfunção deve retornar o número de limões a serem cortados.
+
+limesToCut(25, ['small', 'small', 'large', 'medium', 'small']);
+// => 4
+3. Finalize o turno
+Li Mei sempre trabalha até as 15h. Então, seu funcionário Dmitry assume. Muitas vezes, há bebidas que foram pedidas, mas ainda não estão prontas quando o turno de Li Mei termina. Dmitry então prepara os sucos restantes.
+
+Para facilitar a transferência, implemente uma função remainingOrdersque considere o número de minutos restantes no turno de Li Mei e uma série de sucos que foram pedidos, mas ainda não preparados. A função deve retornar os pedidos que Li Mei não pode começar a preparar antes do final do seu dia de trabalho.
+
+O tempo restante no turno será sempre maior que 0. O conjunto de sucos a serem preparados nunca estará vazio. Além disso, os pedidos são preparados na ordem em que aparecem no conjunto. Se Li Mei começar a preparar um determinado suco, ela sempre o terminará, mesmo que precise trabalhar um pouco mais. Se não houver mais pedidos que Dmitry precise atender, um conjunto vazio deverá ser retornado.
+
+remainingOrders(5, ['Energizer', 'All or Nothing', 'Green Garden']);
+// => ['Green Garden']

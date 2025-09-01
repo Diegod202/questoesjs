@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Missão da Annalyn</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; }
+    label { display: block; margin: 10px 0 5px; }
+    button { margin-top: 15px; }
+    .resultado { margin-top: 20px; padding: 10px; background: #f0f0f0; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Missão da Annalyn - Teste as Ações</h1>
+
+  <form id="form">
+    <label>
+      Cavaleiro está acordado?
+      <select id="cavaleiro" name="cavaleiro">
+        <option value="true">Sim</option>
+        <option value="false" selected>Não</option>
+      </select>
+    </label>
+
+    <label>
+      Arqueiro está acordado?
+      <select id="arqueiro" name="arqueiro">
+        <option value="true">Sim</option>
+        <option value="false" selected>Não</option>
+      </select>
+    </label>
+
+    <label>
+      Prisioneiro está acordado?
+      <select id="prisioneiro" name="prisioneiro">
+        <option value="true">Sim</option>
+        <option value="false" selected>Não</option>
+      </select>
+    </label>
+
+    <label>
+      Cachorro está presente?
+      <select id="cachorro" name="cachorro">
+        <option value="true">Sim</option>
+        <option value="false" selected>Não</option>
+      </select>
+    </label>
+
+    <button type="button" onclick="mostrarResultados()">Verificar Ações</button>
+  </form>
+
+  <div class="resultado" id="resultado"></div>
+
+  <script>
+    function podeFazerAtaqueRapido(cavaleiroEstaAcordado) {
+      return !cavaleiroEstaAcordado;
+    }
+
+    function podeEspiar(cavaleiroEstaAcordado, arqueiroEstaAcordado, prisioneiroEstaAcordado) {
+      return cavaleiroEstaAcordado || arqueiroEstaAcordado || prisioneiroEstaAcordado;
+    }
+
+    function podeSinalizarPrisioneiro(arqueiroEstaAcordado, prisioneiroEstaAcordado) {
+      return prisioneiroEstaAcordado && !arqueiroEstaAcordado;
+    }
+
+    function podeLibertarPrisioneiro(cavaleiroEstaAcordado, arqueiroEstaAcordado, prisioneiroEstaAcordado, cachorroEstaPresente) {
+      if (cachorroEstaPresente) {
+        return !arqueiroEstaAcordado;
+      } else {
+        return prisioneiroEstaAcordado && !cavaleiroEstaAcordado && !arqueiroEstaAcordado;
+      }
+    }
+
+    function mostrarResultados() {
+      const cavaleiro = document.getElementById('cavaleiro').value === 'true';
+      const arqueiro = document.getElementById('arqueiro').value === 'true';
+      const prisioneiro = document.getElementById('prisioneiro').value === 'true';
+      const cachorro = document.getElementById('cachorro').value === 'true';
+
+      const ataque = podeFazerAtaqueRapido(cavaleiro);
+      const espionar = podeEspiar(cavaleiro, arqueiro, prisioneiro);
+      const sinalizar = podeSinalizarPrisioneiro(arqueiro, prisioneiro);
+      const libertar = podeLibertarPrisioneiro(cavaleiro, arqueiro, prisioneiro, cachorro);
+
+      let texto = `
+        <p><strong>Ações possíveis:</strong></p>
+        <ul>
+          <li>Ataque Rápido: ${ataque ? 'Sim' : 'Não'}</li>
+          <li>Espiar: ${espionar ? 'Sim' : 'Não'}</li>
+          <li>Sinalizar Prisioneiro: ${sinalizar ? 'Sim' : 'Não'}</li>
+          <li>Libertar Prisioneiro: ${libertar ? 'Sim' : 'Não'}</li>
+        </ul>
+      `;
+
+      document.getElementById('resultado').innerHTML = texto;
+    }
+  </script>
+</body>
+</html>

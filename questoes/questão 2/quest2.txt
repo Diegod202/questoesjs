@@ -1,0 +1,23 @@
+Instruções
+Neste exercício, você escreverá código para ajudar um freelancer a se comunicar com seus clientes sobre os preços de determinados projetos. Você escreverá algumas funções utilitárias para calcular rapidamente os custos para os clientes.
+
+Observação
+A ratePerHourvariável e a dayRatefunção estão relacionadas ao dinheiro. As unidades de medida são dinheiro para uma unidade de tempo: horas e dias, respectivamente.
+
+1. Calcule a taxa diária dada uma taxa horária
+Um cliente entra em contato com o freelancer para perguntar sobre seus honorários. O freelancer explica que trabalha 8 horas por dia. No entanto, o freelancer sabe apenas os valores por hora para o projeto. Ajude-o a estimar um valor diário, considerando um valor por hora.
+
+dayRate(89);
+// => 712
+A taxa diária não precisa ser arredondada ou alterada para uma precisão "fixa".
+
+2. Calcule o número de dias úteis dado um orçamento fixo
+Em outro dia, um gerente de projeto oferece ao freelancer a oportunidade de trabalhar em um projeto com orçamento fixo. Considerando o orçamento fixo e a taxa horária do freelancer, ajude-o a calcular o número de dias que ele trabalharia até que o orçamento se esgotasse. O resultado deve ser arredondado para o número inteiro mais próximo.
+
+daysInBudget(20000, 89);
+// => 28
+3. Calcule a taxa de desconto para grandes projetos
+Frequentemente, os clientes do freelancer os contratam para projetos que abrangem vários meses. Nesses casos, o freelancer decide oferecer um desconto para cada mês completo, e os dias restantes são cobrados com base na taxa diária. Seu excelente equilíbrio entre vida pessoal e profissional significa que você trabalha apenas 22 dias por mês, portanto, cada mês tem 22 dias faturáveis. Ajude-os a estimar o custo desses projetos, considerando uma taxa horária, o número de dias faturáveis ​​que o projeto contém e uma taxa de desconto mensal. O desconto é sempre passado como um número, onde 42%se torna 0.42. O resultado deve ser arredondado para o número inteiro mais próximo.
+
+priceWithMonthlyDiscount(89, 230, 0.42);
+// => 97972
